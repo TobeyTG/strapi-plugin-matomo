@@ -6,7 +6,13 @@ const adminApiRoutes = {
       path: '/config',
       handler: 'matomo.config',
       config: {
-        policies: ['admin::isAuthenticatedAdmin'],
+        policies: [
+          'admin::isAuthenticatedAdmin',
+          {
+            name: 'admin::hasPermissions',
+            config: { actions: ['plugin::matomo.read'] },
+          },
+        ],
       },
     },
   ],

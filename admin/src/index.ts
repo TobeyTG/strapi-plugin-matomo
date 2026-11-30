@@ -1,6 +1,7 @@
 import { PLUGIN_ID } from './pluginId';
 import { Initializer } from './components/Initializer';
 import { PluginIcon } from './components/PluginIcon';
+import { PERMISSIONS } from './permissions';
 
 export default {
   register(app: any) {
@@ -11,6 +12,7 @@ export default {
         id: `${PLUGIN_ID}.plugin.name`,
         defaultMessage: 'Matomo',
       },
+      permissions: PERMISSIONS.read,
       Component: async () => {
         const { App } = await import('./pages/App');
 
