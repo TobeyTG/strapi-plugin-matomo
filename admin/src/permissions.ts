@@ -1,5 +1,5 @@
-// Must match the action registered on the server (server PLUGIN_ID is 'matomo').
-// The admin PLUGIN_ID ('matomo-strapi') is different, so it can't be used here.
+import { PLUGIN_ID } from './pluginId';
+
 export const PERMISSIONS = {
-  read: [{ action: 'plugin::matomo.read', subject: null }],
+  read: [{ action: `plugin::${PLUGIN_ID}.read`, subject: null }],
 };
