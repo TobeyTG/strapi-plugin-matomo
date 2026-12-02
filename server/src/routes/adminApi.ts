@@ -1,3 +1,5 @@
+import { PLUGIN_ID } from '../constants';
+
 const adminApiRoutes = {
   type: 'admin',
   routes: [
@@ -10,7 +12,7 @@ const adminApiRoutes = {
           'admin::isAuthenticatedAdmin',
           {
             name: 'admin::hasPermissions',
-            config: { actions: ['plugin::matomo.read'] },
+            config: { actions: [`plugin::${PLUGIN_ID}.read`] },
           },
         ],
       },
